@@ -1,0 +1,433 @@
+
+
+    /* Import Fonts */
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Poppins:wght@400;600&display=swap');
+
+
+    :root {
+      --primary: #77A8A8;
+      --secondary: #7E7CCE;
+      --text-dark: #222;
+      --text-light: #f9f9f9;
+      --bg-light: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.7;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+    }
+
+    header {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: var(--text-light);
+      text-align: center;
+      flex-direction: column;
+      padding: 0 1rem;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      animation: fadeInDown 1s ease forwards;
+    }
+
+    header p {
+      margin-top: 0.5rem;
+      font-size: 1.2rem;
+      font-weight: 400;
+    }
+
+    @keyframes fadeInDown {
+      from {opacity: 0; transform: translateY(-50px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    section {
+      padding: 4rem 10%;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+
+    .section-subtitle {
+      font-size: 1rem;
+      color: #666;
+      text-align: center;
+      margin-bottom: 2rem;
+      font-weight: 400;
+    }
+
+    .about-text {
+      max-width: 800px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+    }
+
+    .about-text h3 {
+      margin-top: 2rem;
+      color: var(--secondary);
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .personal-info {
+      margin-top: 2.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .info-box {
+      background: #f5f5f5;
+      padding: 1rem 1.2rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      transition: transform 0.3s;
+    }
+
+    .info-box:hover {
+      transform: translateY(-4px);
+    }
+
+    .info-box strong {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 0.3rem;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+    }
+
+    .skills {
+      text-align: center;
+    }
+
+    .skills span {
+      display: inline-block;
+      background: var(--secondary);
+      color: white;
+      padding: 0.6rem 1.2rem;
+      border-radius: 20px;
+      margin: 0.4rem;
+      font-size: 1rem;
+      font-weight: 500;
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    .skills span:hover {
+      background: var(--primary);
+      transform: scale(1.1);
+    }
+    
+.sub-heading {
+  position: relative;
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin: 2rem 0 1rem;
+  color: var(--secondary);
+  padding-left: 1rem; /* ruang buat garis */
+}
+
+.sub-heading::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 60%;
+  background: var(--primary);
+  border-radius: 3px;
+}
+
+/* Animasi fade-in */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease;
+}
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/*personal-info */
+.personal-info {
+  margin-top: 20px;
+}
+
+.personal-info h3 {
+  color: #6c757d;
+  font-size: 1.2em;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+}
+
+.info-icon {
+  font-size: 1em;
+  margin-right: 8px;
+  color: #6c757d;
+}
+
+.info-box {
+  background-color: #e9ecef;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  width: 100%;
+  box-sizing: border-box;
+  opacity: 0; /* Awalnya tersembunyi */
+  transform: translateY(50px); /* Geser ke bawah awalnya */
+  transition: opacity 0.5s ease, transform 0.5s ease; /* Animasi halus */
+}
+
+.info-box.animate {
+  opacity: 1; /* Muncul saat dianimasikan */
+  transform: translateY(0); /* Kembali ke posisi normal */
+}
+
+  
+.skills-section {
+  margin-top: 40px; /* Jarak sama seperti sebelumnya */
+  text-align: center;
+}
+
+.skills-section h3 {
+  color: #7E7CCE; /* Warna sama seperti foto bagian kanan */
+  font-size: 1.5em;
+  margin-bottom: 20px; /* Jarak antara tulisan Skills dan tabel */
+}
+
+
+.skill-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px; /* Jarak antar tombol */
+  flex-wrap: wrap; /* Membiarkan tombol pindah baris jika layar kecil */
+  max-width: 600px; /* Lebar maksimum untuk menjaga rapih */
+  margin: 0 auto; /* Memusatkan container */
+}
+
+.skill-btn {
+  background-color: #6c757d;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 1em;
+}
+
+.skill-btn:hover {
+  background-color: #5a6268;
+}
+
+.education-section {
+  margin-top: 40px;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.education-section h3 {
+  color: #7E7CCE;
+  font-size: 1.5em;
+  margin-bottom: 20px;
+}
+
+.timeline {
+  position: relative;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.timeline::after {
+  content: '';
+  position: absolute;
+  width: 2px;
+  background-color: #6c757d;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.timeline-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.timeline-dot {
+  width: 10px;
+  height: 10px;
+  background-color: #6c757d;
+  border-radius: 50%;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+
+.timeline-content {
+  width: 45%;
+  padding: 10px;
+  background-color: #e9ecef;
+  border-radius: 10px;
+  text-align: left;
+}
+
+.timeline-item:nth-child(even) .timeline-content {
+  margin-left: 55%;
+}
+
+.timeline-item:nth-child(odd) .timeline-content {
+  margin-right: 55%;
+}
+
+.timeline-content h4 {
+  margin: 0;
+  font-size: 1.2em;
+  color: #333;
+}
+
+.timeline-content p {
+  margin: 5px 0 0;
+  color: #6c757d;
+}
+
+/* Skills Container */
+#skills {
+  text-align: center;
+  padding: 50px 20px;
+}
+
+#skills h2 {
+  font-size: 2rem;
+  margin-bottom: 30px;
+  color: #4c868d;
+}
+
+.skills-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 20px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.skill-card {
+  background: #2c2c2c;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.skill-card img {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 10px;
+}
+
+.skill-card span {
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Animasi fade-in */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+.body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom, #6b7280, #4b5563);
+    color: white;
+    line-height: 1.6;
+}
+
+footer.contact {
+  width: 100% !important
+  margin: 0;
+  left: 0;
+  right: 0;
+  background: #7E7CCE; 
+  color: #f1f1f1;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+footer.contact h2 {
+  font-size: 28px;
+  margin-bottom: 15px;
+  color: #ffffff; /* kuning keemasan */
+}
+
+footer.contact p {
+  margin: 5px 0;
+  font-size: 16px;
+}
+
+footer.contact a {
+  color: inherit;
+  text-decoration: none;
+}
+
+footer .social-icons {
+  margin: 20px 0;
+}
+
+footer .social-icons a {
+  color: #fff;
+  font-size: 22px;
+  margin: 0 10px;
+  transition: color 0.3s;
+}
+
+footer .social-icons a:hover {
+  color: #77A8A8;
+}
+
+footer, footer.contact {
+  width: 100vw;        /* full selebar layar */
+  max-width: 100% !important; 
+  margin: 0;
+  left: 0;
+  right: 0;
+  position: relative;
+}
